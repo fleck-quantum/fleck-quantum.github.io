@@ -395,7 +395,6 @@ button.gl-term:hover, button.gl-term.on { background: var(--pink-soft); border-r
       </div>
     </aside>
     <div class="learn-main">
-    <p class="coming-soon" id="learn-intro">In the panel you will find resources, references and texts on the topics in the Fleck project.<br><strong>Coming soon:</strong> intros to the fundamental topics in the Fleck project.</p>
 
     <div class="panels">
       <aside class="gl-note" id="gl-note" role="dialog" aria-live="polite" hidden>
@@ -405,7 +404,6 @@ button.gl-term:hover, button.gl-term.on { background: var(--pink-soft); border-r
         <a class="gl-more" href="#glossary">Open the glossary →</a>
       </aside>
       <article class="topic-panel" id="qgan" hidden>
-        <p class="crumb">Algorithms ›</p>
         <h2>Quantum generative adversarial networks</h2>
         <p>Computer-assisted drug design relies on a number of techniques, one of which includes classical GANs.<sup><a href="#qgan-ref-1">1</a>&#8201;<a href="#qgan-ref-2">2</a>&#8201;<a href="#qgan-ref-3">3</a>&#8201;<a href="#qgan-ref-4">4</a>&#8201;<a href="#qgan-ref-5">5</a></sup> There are a few prospective studies investigating quantum pipelines to enhance the robustness of classical GAN for drug design,<sup><a href="#qgan-ref-6">6</a></sup> however none of them include <em>style-based</em> approaches. As an alternative to qGANs, the project also plans to investigate quantum diffusion models.</p>
         <p>Diffusion models are considered the state of the art for classical image generation and are inspired by non-equilibrium thermodynamics. The idea is to define a Markov chain of diffusion steps to gradually add random noise to the input data, and then train a network to learn the reverse process, the denoising, such that the final constructed data is created out of random noise by using the trained denoising network.</p>
@@ -602,7 +600,7 @@ button.gl-term:hover, button.gl-term.on { background: var(--pink-soft); border-r
       var m = h.match(/^(.+)-ref-\d+$/);
       var map = { ccm: 'computational-chemistry', bmr: 'biomolecular-recognition', qc: 'quantum-computer', hyb: 'hybrid-quantum-ai' };
       if (m) { show(map[m[1]] || m[1]); return; }
-      show(h);
+      show(document.getElementById(h) ? h : 'biomolecular-recognition');
     }
     window.addEventListener('hashchange', fromHash);
     fromHash();

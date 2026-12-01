@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meetings · Fleck</title>
-<meta name="description" content="Meetings of the Fleck consortium.">
+<meta name="description" content="Meetings of the Fleck consortium: programmes, talks and slides.">
 <meta property="og:title" content="Fleck: quantum computing for the life sciences">
 <meta property="og:description" content="An eight-party all-Swiss consortium applying quantum computing to contrast agent discovery, drug design and ULF-MRI brain cancer detection.">
 <meta property="og:type" content="website">
@@ -246,6 +246,8 @@ nav li.has-menu:hover .menu-btn svg, nav li.has-menu.open .menu-btn svg { transf
 @media (max-width: 560px) { .float-fig { float: none; width: 100%; max-width: 340px; margin: 4px auto 18px; } }
 .topic-fig img { width: 100%; height: auto; display: block; }
 .topic-fig figcaption { font-size: 14px; color: var(--muted); line-height: 1.5; margin-top: 10px; }
+.mri-fig { float: left; width: 50%; margin: 6px 28px 12px 0; }
+@media (max-width: 560px) { .mri-fig { float: none; width: 100%; margin: 18px 0 22px; } }
 .gl-h { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pink); margin: 26px 0 10px; }
 .glossary { margin: 0; display: grid; grid-template-columns: 210px 1fr; border-top: 1px solid #eee; }
 .glossary dt, .glossary dd { margin: 0; padding: 12px 0; border-bottom: 1px solid #eee; }
@@ -308,7 +310,74 @@ button.gl-term:hover, button.gl-term.on { background: var(--pink-soft); border-r
 .h1-link { color: inherit; text-decoration: none; }
 .h1-link:hover { color: var(--pink); }
 .coming-soon strong { color: var(--ink); }
-.learn-layout .topic-banner { padding-bottom: 46px; }
+
+/* Collapsible topic panel */
+.learn-layout { grid-template-columns: 214px minmax(0, 1fr); transition: grid-template-columns .25s; }
+.learn-layout .topic-banner { padding-top: 12px; }
+.panel-toggle { position: relative; z-index: 1; display: flex; width: 100%; justify-content: flex-end; background: none; border: 0; padding: 2px 4px 8px; font: inherit; font-size: 12.5px; font-weight: 700; color: #7a3c71; cursor: pointer; }
+.panel-toggle .pt-open { display: none; }
+.panel-toggle:hover { color: var(--ink); }
+.learn-layout.collapsed { grid-template-columns: 46px minmax(0, 1fr); }
+.learn-layout.collapsed .topic-banner { padding: 14px 0; min-height: 150px; cursor: pointer; }
+.learn-layout.collapsed .topics, .learn-layout.collapsed .dot1, .learn-layout.collapsed .dot2 { display: none; }
+.learn-layout.collapsed .panel-toggle { justify-content: center; padding: 0; height: 100%; }
+.learn-layout.collapsed .panel-toggle .pt-hide { display: none; }
+.learn-layout.collapsed .panel-toggle .pt-open { display: block; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.learn-layout.collapsed .panel-toggle .pt-open::before { content: "› "; }
+@media (max-width: 760px) {
+  .learn-layout, .learn-layout.collapsed { grid-template-columns: 1fr; row-gap: 18px; }
+  .learn-layout .topic-banner, .learn-layout.collapsed .topic-banner { padding: 6px 10px; min-height: 0; border-radius: 18px; cursor: default; }
+  .panel-toggle, .learn-layout.collapsed .panel-toggle { justify-content: space-between; padding: 8px 6px; font-size: 14px; height: auto; }
+  .panel-toggle .pt-open, .learn-layout.collapsed .panel-toggle .pt-open { display: block; writing-mode: horizontal-tb; transform: none; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; }
+  .learn-layout.collapsed .panel-toggle .pt-open::before { content: none; }
+  .panel-toggle .pt-hide { display: block; }
+  .panel-toggle .pt-hide::after { content: ""; }
+  .learn-layout.collapsed .panel-toggle .pt-hide { display: block; }
+  .learn-layout .topics { padding: 4px 2px 12px; }
+}
+
+/* Meetings */
+.learn-layout, .learn-layout.collapsed { grid-template-columns: 190px minmax(0, 1fr); }
+.learn-layout .topic-banner { padding-top: 22px; }
+.meet-meta { color: var(--muted) !important; margin-top: -6px !important; text-align: left !important; }
+.sub-h { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pink); margin: 30px 0 12px; display: flex; align-items: baseline; gap: 12px; }
+.sub-h .pdf { font-size: 12.5px; letter-spacing: .04em; color: var(--ink); text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 3px; }
+.talks { margin: 0; padding-left: 20px; }
+.talks li { margin: 0 0 8px; padding-left: 2px; }
+.talks li::marker { color: var(--pink); }
+.talks a { font-weight: 700; font-size: 13.5px; letter-spacing: .04em; color: var(--ink); text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.talks a:hover { color: var(--pink); }
+.day { font-weight: 800; font-size: 15px; letter-spacing: .02em; text-transform: uppercase; margin: 18px 0 10px !important; text-align: left !important; }
+.day span { text-transform: none; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-left: 8px; font-size: 14px; }
+.sched { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sched li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; }
+.sched .t { font-size: 14px; color: #333; padding-top: 9px; font-variant-numeric: tabular-nums; }
+.sched .b { position: relative; display: block; border-radius: 12px; padding: 8px 14px; background: #f3f3f3; font-size: 14.5px; line-height: 1.4; }
+.sched .b .who, .sched .b .ttl { display: block; padding-right: 130px; }
+.sched .b .ttl { color: #333; }
+.sched .b .ev { display: block; font-weight: 700; }
+.sched .tag { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 11.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; text-align: right; max-width: 150px; line-height: 1.2; }
+.sched .brk .b { background: #f1f1f1; }
+.sched .brk .ev { font-weight: 700; color: #555; text-transform: uppercase; font-size: 13px; letter-spacing: .06em; padding: 1px 0; }
+.sched .out .b { background: #fff; border: 1.5px solid var(--pink); padding: 6.5px 12.5px; }
+.sched .out .tag { color: #b0459f; white-space: nowrap; }
+.sched .q .b { background: var(--pink-soft); } .sched .q .tag { color: #a33b93; }
+.sched .ch .b { background: var(--green-soft); } .sched .ch .tag { color: #2f7a17; }
+.sched .im .b { background: #f8d2bd; } .sched .im .tag { color: #b8460f; }
+.sched .hy .b { background: #dfe4f7; } .sched .hy .tag { color: #3c4f9e; }
+.sched .dark .b { background: #444; color: #fff; } .sched .dark .ttl { color: #e6e6e6; } .sched .dark .tag { color: var(--pink-soft); }
+.sched-note { font-size: 13.5px; color: var(--muted) !important; margin-top: 12px !important; }
+@media (max-width: 760px) {
+  .learn-layout, .learn-layout.collapsed { grid-template-columns: 1fr; }
+  .learn-layout .topic-banner { padding: 14px 16px 16px; }
+}
+@media (max-width: 560px) {
+  .sched li { grid-template-columns: 1fr; gap: 2px; }
+  .sched .t { padding-top: 0; font-weight: 600; font-size: 13px; }
+  .sched .b .who, .sched .b .ttl { padding-right: 0; }
+  .sched .tag { position: static; transform: none; display: block; text-align: left; max-width: none; margin-top: 4px; }
+  .day span { display: block; margin: 2px 0 0; }
+}
 </style>
 </head>
 <body>
@@ -347,11 +416,11 @@ button.gl-term:hover, button.gl-term.on { background: var(--pink-soft); border-r
 
   <div class="wrap page-body">
     <div class="learn-layout">
-    <aside class="topic-banner">
+    <aside class="topic-banner" id="topic-panel">
       <span class="dot1" aria-hidden="true"></span>
       <span class="dot2" aria-hidden="true"></span>
-      <!-- One group per month (newest first). Each link opens the panel with the matching id. -->
-      <div class="topics" role="navigation" aria-label="Meetings">
+      <!-- One heading per month; each link opens the panel with the matching id. Newest first. -->
+      <div class="topics" id="topic-list" role="navigation" aria-label="Meetings">
         <p class="tg">Nov 2026</p>
         <a href="#kick-off">Kick-off</a>
       </div>
@@ -362,8 +431,41 @@ button.gl-term:hover, button.gl-term.on { background: var(--pink-soft); border-r
     <div class="panels">
       <article class="topic-panel" id="kick-off" hidden>
         <h2>Kick-off meeting</h2>
-        <p><strong>27 November 2026</strong><br>Novartis Pharma, Fabrikstrasse 2, 4056 Basel</p>
-        <!-- TODO: add agenda, participants, slides, photos... -->
+        <p class="meet-meta">Thursday 26 – Friday 27 November 2026 · Novartis Campus, Fabrikstrasse 2, 4056 Basel</p>
+
+        <h3 class="sub-h">Talks and slides</h3>
+        <!-- In programme order. Copy an <li> to add a talk; put the PDF in the kickoff/ folder. -->
+        <ul class="talks">
+          <li>Yelena Guryanova (University of Basel), <em>From the foundations of quantum information to applications in quantum computing</em>, <a href="kickoff/Guryanova_kickoff_slides.pdf" target="_blank" rel="noopener">SLIDES</a></li>
+          <li>Julien Baglio (University of Basel), <em>Introduction to quantum generative modeling for molecular design</em>, <a href="kickoff/Baglio_kickoff_slides.pdf" target="_blank" rel="noopener">SLIDES</a></li>
+        </ul>
+
+        <h3 class="sub-h">Programme <a class="pdf" href="kickoff/Fleck_kickoff_programme.pdf" target="_blank" rel="noopener">PDF ↓</a></h3>
+        <p class="day">Thursday 26 November</p>
+        <ul class="sched">
+          <li class="im"><span class="t">19:30</span><span class="b"><span class="who"><strong>Consortium dinner</strong></span><span class="ttl">Union Bistro, Klybeckstrasse 95, 4057 Basel</span><span class="tag">Social</span></span></li>
+        </ul>
+        <p class="day">Friday 27 November <span>Novartis Campus, Fabrikstrasse 2, 4056 Basel</span></p>
+        <ul class="sched">
+          <li class="brk"><span class="t">08:30–09:00</span><span class="b"><span class="ev">Registration</span></span></li>
+          <li class="out"><span class="t">09:00–09:10</span><span class="b"><span class="ev">Opening remarks</span></span></li>
+          <li class="out"><span class="t">09:10–09:20</span><span class="b"><span class="who"><strong>Daniel Spingies</strong>, Financial Officer, University of Basel</span><span class="ttl">Rules on reporting and finance</span></span></li>
+          <li class="dark"><span class="t">09:20–09:40</span><span class="b"><span class="who"><strong>Neil Press and Fabrice Gallou</strong>, Novartis Pharma</span><span class="ttl">Biomedical research and development at Novartis</span><span class="tag">Drug discovery</span></span></li>
+          <li class="q"><span class="t">09:40–10:00</span><span class="b"><span class="who"><strong>Yelena Guryanova</strong>, University of Basel</span><span class="ttl">From the foundations of quantum information to applications in quantum computing</span><span class="tag">Quantum</span></span></li>
+          <li class="q"><span class="t">10:00–10:20</span><span class="b"><span class="who"><strong>Pavel Hrmo</strong>, ZuriQ AG</span><span class="ttl">Ions for a positive world</span><span class="tag">Quantum</span></span></li>
+          <li class="brk"><span class="t">10:20–10:50</span><span class="b"><span class="ev">Coffee break</span></span></li>
+          <li class="q"><span class="t">10:50–11:10</span><span class="b"><span class="who"><strong>Julien Baglio</strong>, University of Basel</span><span class="ttl">Introduction to quantum generative modeling for molecular design</span><span class="tag">Quantum</span></span></li>
+          <li class="ch"><span class="t">11:10–11:30</span><span class="b"><span class="who"><strong>Markus Reiher</strong>, ETH Zürich</span><span class="ttl">Quantum computation for atomistic simulation</span><span class="tag">Chemistry</span></span></li>
+          <li class="ch"><span class="t">11:30–11:50</span><span class="b"><span class="who"><strong>Mira Nedyalkova</strong>, University of Fribourg</span><span class="ttl">Introduction to computational chemistry: applications in the Fleck project</span><span class="tag">Chemistry</span></span></li>
+          <li class="brk"><span class="t">11:50–13:30</span><span class="b"><span class="ev">Lunch</span></span></li>
+          <li class="im"><span class="t">13:30–13:50</span><span class="b"><span class="who"><strong>Tryfon Antonakakis</strong>, Multiwave Technologies AG</span><span class="ttl">Ultra-low-field MRI: from experimental artifacts to forward physical simulation and inversion</span><span class="tag">Imaging</span></span></li>
+          <li class="im"><span class="t">13:50–14:10</span><span class="b"><span class="who"><strong>Marie-Agnès Doucey and Lucie Maillet St-Pierre</strong>, Calico Biosystems</span><span class="ttl">Designed by quantum, proven in native patient tumors</span><span class="tag">Validation</span></span></li>
+          <li class="hy"><span class="t">14:10–14:30</span><span class="b"><span class="who"><strong>Felix Hoffmann</strong>, QuantumBasel AG</span><span class="ttl">Hybrid computing for drug discovery</span><span class="tag">Hybrid computing</span></span></li>
+          <li class="out"><span class="t">14:30–14:50</span><span class="b"><span class="ev">Closing remarks</span></span></li>
+          <li class="brk"><span class="t">14:50–16:00</span><span class="b"><span class="ev">Lab tours</span></span></li>
+          <li class="out"><span class="t">16:00–16:30</span><span class="b"><span class="ev">Steering committee meeting</span><span class="tag">WP leaders only</span></span></li>
+        </ul>
+        <p class="sched-note">Programme subject to minor changes.</p>
       </article>
     </div>
     </div>
@@ -396,7 +498,7 @@ button.gl-term:hover, button.gl-term.on { background: var(--pink-soft); border-r
   });
 </script>
 <script>
-  // Learn page: clicking a topic button shows its panel (also works with links like learn.html#qgan)
+  // Clicking a meeting in the panel shows it (also works with links like meetings.html#kick-off)
   (function () {
     var btns = document.querySelectorAll('.topics a');
     var panels = document.querySelectorAll('.topic-panel');
@@ -412,7 +514,7 @@ button.gl-term:hover, button.gl-term.on { background: var(--pink-soft); border-r
       var m = h.match(/^(.+)-ref-\d+$/);
       var map = { ccm: 'computational-chemistry', bmr: 'biomolecular-recognition', qc: 'quantum-computer', hyb: 'hybrid-quantum-ai' };
       if (m) { show(map[m[1]] || m[1]); return; }
-      show(h);
+      show(document.getElementById(h) ? h : 'kick-off');
     }
     window.addEventListener('hashchange', fromHash);
     fromHash();
